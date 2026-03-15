@@ -1,0 +1,89 @@
+# QA Maturity - Metrics Pipeline
+# Runs on a schedule: 1st of every month at 6am UTC
+# 1. Fetches metrics from all configured sources
+# 2. Stores results in qa_metrics.db (SQLite via better-sqlite3)
+# 3. Uploads qa_metrics.db to Azure Blob Storage for Power BI (via CSV export)
+
+trigger: none
+
+schedules:
+  - cron: "0 6 1 * *"
+    displayName: Monthly metrics fetch
+    branches:
+      include:
+        - main
+    always: 'true'
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: qa-maturity-secrets
+  - name: NODE_VERSION
+    value: "22.x"
+  - name: STORAGE_CONTAINER
+    value: "qa-metrics"
+  - name: DB_FILE
+    value: "qa_metrics.db"
+
+steps:
+  # ── 1. Install Node 22 ────────────────────────────────────────────────────
+  - task: NodeTool@0
+    inputs:
+      versionSpec: "$(NODE_VERSION)"
+    displayName: "Install Node.js 22"
+
+  # ── 2. Install dependencies ───────────────────────────────────────────────
+  - script: npm ci
+    displayName: "npm ci"
+
+  # ── 3. Download existing qa_metrics.db from blob (preserves history) ──────
+  - script: |
+      echo "Downloading existing $(DB_FILE) from blob storage..."
+      az storage blob download \
+        --account-name "$(STORAGE_ACCOUNT_NAME)" \
+        --account-key "$(STORAGE_ACCOUNT_KEY)" \
+        --container-name "$(STORAGE_CONTAINER)" \
+        --name "$(DB_FILE)" \
+        --file "$(DB_FILE)" \
+        --no-progress 2>&1 || echo "##[warning]No existing db found — starting fresh."
+    displayName: "Download existing db (month-over-month history)"
+
+  # ── 4. Fetch all metrics and populate qa_metrics.db ──────────────────────
+  - script: node src/fetch_metrics.js
+    displayName: "Fetch metrics from all sources"
+    continueOnError: 'false'
+    env:
+      SONAR_TOKEN:             $(SONAR_TOKEN)
+      AZURE_DEVOPS_ORG:        $(AZURE_DEVOPS_ORG)
+      AZURE_DEVOPS_PROJECT:    $(AZURE_DEVOPS_PROJECT)
+      AZURE_DEVOPS_PAT:        $(AZURE_DEVOPS_PAT)
+      JENKINS_URL:             $(JENKINS_URL)
+      JENKINS_USER:            $(JENKINS_USER)
+      JENKINS_TOKEN:           $(JENKINS_TOKEN)
+      BROWSERSTACK_USERNAME:   $(BROWSERSTACK_USERNAME)
+      BROWSERSTACK_ACCESS_KEY: $(BROWSERSTACK_ACCESS_KEY)
+      GITHUB_TOKEN:            $(GITHUB_TOKEN)
+      GITHUB_ORG:              $(GITHUB_ORG)
+      CDP_BASE_URL:            $(CDP_BASE_URL)
+      CDP_TOKEN:               $(CDP_TOKEN)
+
+  # ── 5. Upload updated qa_metrics.db back to blob storage ─────────────────
+  - script: |
+      az storage blob upload \
+        --account-name "$(STORAGE_ACCOUNT_NAME)" \
+        --account-key "$(STORAGE_ACCOUNT_KEY)" \
+        --container-name "$(STORAGE_CONTAINER)" \
+        --name "$(DB_FILE)" \
+        --file "$(DB_FILE)" \
+        --overwrite true
+      echo "Uploaded $(DB_FILE) to $(STORAGE_CONTAINER)/$(DB_FILE)"
+    displayName: "Upload qa_metrics.db to Azure Storage"
+
+  # ── 6. Publish db as pipeline artifact ───────────────────────────────────
+  - task: PublishPipelineArtifact@1
+    displayName: "Publish qa_metrics.db as artifact"
+    inputs:
+      targetPath: $(DB_FILE)
+      artifact: qa_metrics_db
+    condition: succeeded()

@@ -1,0 +1,145 @@
+[
+  {
+    "programme": "QAT Trade",
+    "project": "Trade Plants Portal",
+    "sources": {
+      "sonarcloud": [
+        "plants-admin-ui",
+        "plants-application-form-microservice",
+        "plants-authentication-microservice",
+        "plants-backend-adapter-microservice",
+        "plants-certificate-microservice",
+        "plants-common"
+      ],
+      "azuredevops": [],
+      "jenkins": [],
+      "browserstack": [],
+      "github": [],
+      "cdp": []
+    }
+  },
+  {
+    "programme": "QAT Trade",
+    "project": "Trade Dynamics",
+    "sources": {
+      "sonarcloud": [
+        "plants-common-ui",
+        "plants-exporter-ui",
+        "plants-file-storage-microservice",
+        "plants-form-configuration-microservice",
+        "plants-reference-data-microservice",
+        "Defra.Trade.Plants",
+        "Defra.Trade.Remos",
+        "Defra.Trade.PetTravel"
+      ],
+      "azuredevops": [],
+      "jenkins": [],
+      "browserstack": [],
+      "github": [],
+      "cdp": []
+    }
+  },
+  {
+    "programme": "Air Quality and Industrial Emissions",
+    "project": "Air Quality Citizen Beta",
+    "sources": {
+      "sonarcloud": [
+        "DEFRA_aqie-front-end"
+      ],
+      "azuredevops": [],
+      "jenkins": [],
+      "browserstack": [],
+      "github": [],
+      "cdp": []
+    }
+  },
+  {
+    "programme": "Trade Risk",
+    "project": "Trade Risk - Risk Engine",
+    "sources": {
+      "sonarcloud": [
+        "Defra.Trade.RiskAssessment.Api",
+        "Defra.Trade.RiskAssessment.UI",
+        "Defra.Trade.Events.Services.RiskAssessmentPublisher",
+        "Defra.Trade.Events.Services.RiskAssessment.Scheduler",
+        "Defra.Trade.Events.Logic.RiskAssessment.RiskRuleOverride",
+        "Defra.Trade.Events.RiskAssessment.Decisions",
+        "Defra.Trade.CommodityRiskCategorisation.Data",
+        "Defra.Trade.CommodityRiskCategorisation.Decider",
+        "Defra.Trade.RiskAssessment.Reporting",
+        "Defra.Trade.BulkUploadProcessing",
+        "Defra.Trade.Risk.Engine.Reporting.Api",
+        "Defra.Trade.ReferenceData",
+        "Defra.Trade.ReferenceDataSync",
+        "Defra.Trade.Events.Services.ChedppPublisher"
+      ],
+      "azuredevops": [],
+      "jenkins": [],
+      "browserstack": [],
+      "github": [],
+      "cdp": []
+    }
+  },
+  {
+    "programme": "QAT Model Office",
+    "project": "NIPTS Application Portal",
+    "sources": {
+      "sonarcloud": [
+        "DEFRA_nipts-pts-web",
+        "DEFRA_nipts-pts-application-functions",
+        "DEFRA_nipts-pts-user-functions",
+        "DEFRA_nipts-pts-pet-functions"
+      ],
+      "azuredevops": [],
+      "jenkins": [],
+      "browserstack": [],
+      "github": [],
+      "cdp": []
+    }
+  },
+  {
+    "programme": "QAT Model Office",
+    "project": "NIPTS Compliance Portal",
+    "sources": {
+      "sonarcloud": [
+        "DEFRA_nipts-pts-checker-web-api",
+        "DEFRA_nipts-pts-checker-web-ui"
+      ],
+      "azuredevops": [],
+      "jenkins": [],
+      "browserstack": [],
+      "github": [],
+      "cdp": []
+    }
+  },
+  {
+    "programme": "QAT Common Platforms",
+    "project": "Customer Identity",
+    "sources": {
+      "sonarcloud": [
+        "All.App.AuditWriter",
+        "All.App.AuthZ",
+        "All.App.EventRouter",
+        "All.Infrastructure.MVP",
+        "All.Libraries.Events",
+        "All.Libraries.Metrics",
+        "Customer.App.WriteAPI",
+        "defragovuk_Customer.CRM.All",
+        "CustomerCache.App.CustomerAPI",
+        "defragovuk_Defra-APHA-CITES",
+        "defragovuk_defra-sps-apim-gateway",
+        "Identity.App.AccountManagement",
+        "Identity.App.Content",
+        "Identity.App.Hub",
+        "Identity.App.Registration",
+        "Identity.B2C.Policies",
+        "Portal.App.Web"
+      ],
+      "azuredevops": [],
+      "jenkins": [],
+      "browserstack": [],
+      "github": [],
+      "cdp": []
+    }
+  }
+]
